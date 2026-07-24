@@ -2,10 +2,10 @@ import { useState } from "react";
 import Button from "./Button";
 
 function TaskForm({ onAddTask }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(""); 
 
-  function handleSubmit(e) {
-    e.preventDefault();
+  function handleSubmit() {
+   // e.preventDefault();
 
     if (!text.trim()) return;
 
@@ -15,7 +15,7 @@ function TaskForm({ onAddTask }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+  <div className="task-form">
       <input
         type="text"
         placeholder="Enter a task..."
@@ -24,8 +24,10 @@ function TaskForm({ onAddTask }) {
       />
 
       <Button label="Add" onClick={handleSubmit} variant="primary" />
-    </form>
-  );
+   
+
+  </div>
+    );
 }
 
 export default TaskForm;
