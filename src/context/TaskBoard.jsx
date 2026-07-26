@@ -1,21 +1,24 @@
 import { useReducer, useContext } from "react";
 import taskReducer from "../context/TaskReducer";
 import { ThemeContext } from "../context/ThemeContext";
-
+import Button from "../components/Button";
 import TaskForm from "../components/TaskForm";
 import TaskCard from "../components/TaskCard";
-import ThemeToggleButton from "../components/ThemeToggleButton";
+
 
 function TaskBoard() {
   const [tasks, dispatch] = useReducer(taskReducer, []);
 
-  const { theme } = useContext(ThemeContext);
+  const { theme , toggleTheme } = useContext(ThemeContext);
 
   return (
     <div className={theme}>
       <div className="header">
         <h1 style={{ color: "red" }}>Task Board</h1>
-        <ThemeToggleButton />
+         <Button
+          label="Theme"
+          onClick={toggleTheme}
+             />
       </div>
 
       <TaskForm

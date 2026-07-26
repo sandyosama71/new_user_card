@@ -4,8 +4,8 @@ import Button from "./Button";
 function TaskForm({ onAddTask }) {
   const [text, setText] = useState(""); 
 
-  function handleSubmit() {
-   // e.preventDefault();
+  function handleSubmit(e) {
+    e.preventDefault();
 
     if (!text.trim()) return;
 
